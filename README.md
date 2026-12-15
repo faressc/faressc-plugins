@@ -75,6 +75,10 @@ my own machine-level tooling rather than shared lab config.
     - [`issue-review`](plugins/faressc-llm-plugin/skills/engineering/issue-review/SKILL.md) —
       reviews one pull request against its base in two parallel sub-agents: the repo's
       standards (and missing tests), and the issue it implements.
+    - [`current-state`](plugins/faressc-llm-plugin/skills/engineering/current-state/SKILL.md) —
+      where a feature stands, during or after an `/implement` run: merged sub-PRs with their
+      review commands, follow-up commits, open sub-PRs and their CI, running agents and runs,
+      the next merge and the decisions waiting for you. Read-only.
     - [`diagnosing-bugs`](plugins/faressc-llm-plugin/skills/engineering/diagnosing-bugs/SKILL.md) —
       diagnosis loop for hard bugs: no fix before one command reproduces the bug.
     - [`domain-modeling`](plugins/faressc-llm-plugin/skills/engineering/domain-modeling/SKILL.md) —
@@ -86,8 +90,9 @@ my own machine-level tooling rather than shared lab config.
 
   The issue workflow in one line: `/triage` for an issue that came in, or `/grill-me` or
   `/grill-with-docs` for a plan, then `/to-tickets`,
-  `/implement <issue number>`, then review on the feature branch with `/explain-pr <sub-PR
-  number>`, and `/retro` after a run. Its skills reach GitHub only through the MCP server of
+  `/implement <issue number>`, ask for the current state (`current-state`) during or after
+  the run, then review on the feature branch with `/explain-pr <sub-PR number>`, and
+  `/retro` after a run. Its skills reach GitHub only through the MCP server of
   the repository's owner, never through `gh`.
 
   `grill-me`, `grilling`, `grill-with-docs`, `domain-modeling`, `triage`, `to-tickets`,
