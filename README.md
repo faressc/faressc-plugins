@@ -78,8 +78,8 @@ my own machine-level tooling rather than shared lab config.
     - [`current-state`](plugins/faressc-llm-plugin/skills/engineering/current-state/SKILL.md) —
       where a feature stands, during or after an `/implement` run, in two parts: progress
       (how many sub-issues are merged, a table of the open ones with their review round and
-      CI, the big PR's checks, the merge order, the decisions waiting for you, the agents at
-      work) and review (the Diffview commands per merged sub-PR, follow-up ranges with one
+      CI, the parent PR with its checks and the sub-PRs still to merge into it, the decisions
+      waiting for you, the agents at work) and review (the Diffview commands per merged sub-PR, follow-up ranges with one
       summary each, the open sub-PRs, review in chain order with the riskiest sub-PRs
       marked). Read-only.
     - [`diagnosing-bugs`](plugins/faressc-llm-plugin/skills/engineering/diagnosing-bugs/SKILL.md) —

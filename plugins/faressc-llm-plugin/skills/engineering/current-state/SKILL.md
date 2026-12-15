@@ -1,6 +1,6 @@
 ---
 name: current-state
-description: "Report where a feature stands, in two parts: progress (sub-issues merged, the state of each open one with its review round and CI, the big PR's checks, the merge order, the decisions waiting for the user, the agents at work) and review (Diffview commands per merged sub-PR, follow-up ranges, open sub-PRs, review in chain order with the riskiest marked). Read-only. Use when the user asks what the state is, where they are, what they can review, how far an /implement run got, or what is merged, open or still running on a feature branch."
+description: "Report where a feature stands, in two parts: progress (sub-issues merged, the state of each open one with its review round and CI, the parent PR with its checks and the sub-PRs still to merge into it, the decisions waiting for the user, the agents at work) and review (Diffview commands per merged sub-PR, follow-up ranges, open sub-PRs, review in chain order with the riskiest marked). Read-only. Use when the user asks what the state is, where they are, what they can review, how far an /implement run got, or what is merged, open or still running on a feature branch."
 argument-hint: "[parent issue, sub-issue or feature branch, optional]"
 ---
 
@@ -14,7 +14,7 @@ Before anything else, call the Skill tool with "pr-flow" (Claude Code lists it a
 
 1. **Feature**: from the argument (a parent issue, a sub-issue, a feature branch), else the issue this session's `/implement` run was given, else the current branch (`feat/<slug>-<n>` belongs to `feat/<slug>`). An issue leads to its parent (`issue_read`, `get_parent`), or is the parent when it has sub-issues; a branch leads to its big PR, whose first line names the parent. Ask when nothing leads anywhere.
 2. **Parent**: the newest `Feature branch:` comment (`get_comments`), and the sub-issues in order with their state (`get_sub_issues`).
-3. **Big PR**: `list_pull_requests` with `head` `<owner>:<feature branch>`, `state: "all"`. Its body is the ledger.
+3. **Big PR** (the report calls it the parent PR): `list_pull_requests` with `head` `<owner>:<feature branch>`, `state: "all"`. Its body is the ledger.
 4. **Sub-PRs**: `list_pull_requests` with `base` the feature branch, `state: "all"`, plus open PRs whose head is a `feat/<slug>-<n>` branch based on another sub-PR's branch. Each merged one's merge commit is its `merge_commit_sha` (`pull_request_read`, `get`); each open one's review rounds and carried fixes come from its body, reviews and comments.
 5. **Git**: `git fetch origin`, then `git log --first-parent --format='%h %s' origin/<default>..origin/<feature branch>`. First-parent commits that are not sub-PR merge commits are the follow-up commits.
 6. **CI**: for the feature branch and every open sub-PR branch, the runs of its head SHA (`actions_list`: `list_workflow_runs` filtered by branch, then `list_workflow_jobs`), per workflow: jobs green, running, failing (name the failing ones), or no run.
@@ -32,7 +32,10 @@ Before anything else, call the Skill tool with "pr-flow" (Claude Code lists it a
 | #43 Factory presets | #47 | review round 2 done, its findings fixed; build_test 17 of 19 green, 2 running (macOS runners queued); carries the browser's sort fix |
 | #44 Preset export | none | being implemented |
 
-Big PR checks on `783794b`: build_test and lint green, mobile running. Merge order: #47, then #44's sub-PR.
+**Parent PR #48** (`feat/presets` → `main`): https://github.com/<owner>/<repo>/pull/48
+- Checks on `783794b`: green: build_test, lint; running: mobile (ios-sim, android-arm64); failing: none
+- Still to merge into it: #47, then #44's sub-PR; then its runs on the final state are the gate.
+
 Decisions for you:
 - #42: the browser reloads the whole list on every change; keep it or diff the list?
 
@@ -63,5 +66,5 @@ git fetch origin && git switch feat/presets && git merge --ff-only origin/feat/p
 Review in the table's order (the DiffviewFileHistory entry walks them oldest first); spend the most time on #46 (change notifications cross from the loader thread to the UI). `/explain-pr <number>` for a walkthrough.
 ````
 
-- **Progress**: the merged sub-issues are only counted in the first line. The table has one row per sub-issue not merged, in chain order. Its State is a short phrase of concrete facts: review round done or running, fix round in progress, CI per workflow on its head, what it waits for (runners, a fix, the user), notable fixes it carries; without a sub-PR, "being implemented" or "not started". Decisions are the ledger's "Open review notes" that ask the user, one line each. Running work is one line per agent or task.
+- **Progress**: the merged sub-issues are only counted in the first line. The table has one row per sub-issue not merged, in chain order. Its State is a short phrase of concrete facts: review round done or running, fix round in progress, CI per workflow on its head, what it waits for (runners, a fix, the user), notable fixes it carries; without a sub-PR, "being implemented" or "not started". Right after the table, the big PR as its own **Parent PR** block: number, direction (`<feature branch>` → `<default>`) and URL; its checks on the feature branch's head per workflow, green / running / failing, with the running and failing jobs named; the sub-PRs still to merge into it, in order. Wherever the report shows it to the user it is the parent PR, never the big PR. Decisions are the ledger's "Open review notes" that ask the user, one line each. Running work is one line per agent or task.
 - **Review**: the repo's default branch in place of `main`, real names and SHAs. The merged table in merge order. Follow-up commits as one `<before>..<after>` range per unbroken run of them, with one line saying what the range is about overall, not one line per commit. Open sub-PRs three-dot against the branch each builds on (its `base`). The review goes in chain order, oldest first, because each sub-PR builds on the ones before it; the sub-PRs that carry the most risk (shared or real-time code, public API, open review notes, follow-up fixes naming them), at most three, are only marked as the ones to spend the most time on, each with the reason in a few words.
