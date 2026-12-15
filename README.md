@@ -80,7 +80,8 @@ my own machine-level tooling rather than shared lab config.
       (how many sub-issues are merged, a table of the open ones with their review round and
       CI, the big PR's checks, the merge order, the decisions waiting for you, the agents at
       work) and review (the Diffview commands per merged sub-PR, follow-up ranges with one
-      summary each, the open sub-PRs, where to start). Read-only.
+      summary each, the open sub-PRs, review in chain order with the riskiest sub-PRs
+      marked). Read-only.
     - [`diagnosing-bugs`](plugins/faressc-llm-plugin/skills/engineering/diagnosing-bugs/SKILL.md) —
       diagnosis loop for hard bugs: no fix before one command reproduces the bug.
     - [`domain-modeling`](plugins/faressc-llm-plugin/skills/engineering/domain-modeling/SKILL.md) —
