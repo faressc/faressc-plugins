@@ -76,9 +76,11 @@ my own machine-level tooling rather than shared lab config.
       reviews one pull request against its base in two parallel sub-agents: the repo's
       standards (and missing tests), and the issue it implements.
     - [`current-state`](plugins/faressc-llm-plugin/skills/engineering/current-state/SKILL.md) —
-      where a feature stands, during or after an `/implement` run: merged sub-PRs with their
-      review commands, follow-up commits, open sub-PRs and their CI, running agents and runs,
-      the next merge and the decisions waiting for you. Read-only.
+      where a feature stands, during or after an `/implement` run, in two parts: progress
+      (how many sub-issues are merged, a table of the open ones with their review round and
+      CI, the big PR's checks, the merge order, the decisions waiting for you, the agents at
+      work) and review (the Diffview commands per merged sub-PR, follow-up ranges with one
+      summary each, the open sub-PRs, where to start). Read-only.
     - [`diagnosing-bugs`](plugins/faressc-llm-plugin/skills/engineering/diagnosing-bugs/SKILL.md) —
       diagnosis loop for hard bugs: no fix before one command reproduces the bug.
     - [`domain-modeling`](plugins/faressc-llm-plugin/skills/engineering/domain-modeling/SKILL.md) —
