@@ -96,7 +96,8 @@ left out.
   hard or judgement call. The smell baseline is upstream's, unchanged.
 
 `engineering/implement` and `engineering/pr-flow` are written here (ideas from upstream's
-`implement` and `implement-spec`, no copied text), so they carry no `LICENSE`. The
+`implement` and `implement-spec`, no copied text), so they carry no `LICENSE`;
+`engineering/current-state` is written here too, and has none either. The
 "Glossary and decisions" section of `pr-flow` is the reading side of `domain-modeling`,
 adapted from upstream's `setup-matt-pocock-skills/domain.md`; other skills point to it
 instead of repeating it.
