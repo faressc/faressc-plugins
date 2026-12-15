@@ -1,6 +1,6 @@
 ---
 name: current-state
-description: "Report where a feature stands, in two parts: progress (sub-issues merged, the state of each open one with its review round and CI, the big PR's checks, the merge order, the decisions waiting for the user, the agents at work) and review (Diffview commands per merged sub-PR, follow-up ranges, open sub-PRs, where to start). Read-only. Use when the user asks what the state is, where they are, what they can review, how far an /implement run got, or what is merged, open or still running on a feature branch."
+description: "Report where a feature stands, in two parts: progress (sub-issues merged, the state of each open one with its review round and CI, the big PR's checks, the merge order, the decisions waiting for the user, the agents at work) and review (Diffview commands per merged sub-PR, follow-up ranges, open sub-PRs, review in chain order with the riskiest marked). Read-only. Use when the user asks what the state is, where they are, what they can review, how far an /implement run got, or what is merged, open or still running on a feature branch."
 argument-hint: "[parent issue, sub-issue or feature branch, optional]"
 ---
 
@@ -60,8 +60,8 @@ git fetch origin && git switch feat/presets && git merge --ff-only origin/feat/p
 **Open sub-PRs**
 - #47 `:DiffviewOpen origin/feat/presets...origin/feat/presets-43`
 
-Start reviewing with #46 (change notifications cross from the loader thread to the UI) and #45 (the preset file format is public); `/explain-pr <number>` for a walkthrough.
+Review in the table's order (the DiffviewFileHistory entry walks them oldest first); spend the most time on #46 (change notifications cross from the loader thread to the UI). `/explain-pr <number>` for a walkthrough.
 ````
 
 - **Progress**: the merged sub-issues are only counted in the first line. The table has one row per sub-issue not merged, in chain order. Its State is a short phrase of concrete facts: review round done or running, fix round in progress, CI per workflow on its head, what it waits for (runners, a fix, the user), notable fixes it carries; without a sub-PR, "being implemented" or "not started". Decisions are the ledger's "Open review notes" that ask the user, one line each. Running work is one line per agent or task.
-- **Review**: the repo's default branch in place of `main`, real names and SHAs. The merged table in merge order. Follow-up commits as one `<before>..<after>` range per unbroken run of them, with one line saying what the range is about overall, not one line per commit. Open sub-PRs three-dot against the branch each builds on (its `base`). Start with the two or three sub-PRs that carry the most risk (shared or real-time code, public API, open review notes, follow-up fixes naming them), each with the reason in a few words.
+- **Review**: the repo's default branch in place of `main`, real names and SHAs. The merged table in merge order. Follow-up commits as one `<before>..<after>` range per unbroken run of them, with one line saying what the range is about overall, not one line per commit. Open sub-PRs three-dot against the branch each builds on (its `base`). The review goes in chain order, oldest first, because each sub-PR builds on the ones before it; the sub-PRs that carry the most risk (shared or real-time code, public API, open review notes, follow-up fixes naming them), at most three, are only marked as the ones to spend the most time on, each with the reason in a few words.
