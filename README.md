@@ -79,9 +79,9 @@ my own machine-level tooling rather than shared lab config.
       where a feature stands, during or after an `/implement` run, in two parts: progress
       (how many sub-issues are merged, a table of the open ones with their review round and
       CI, the parent PR with its checks and the sub-PRs still to merge into it, the decisions
-      waiting for you, the agents at work) and review (the Diffview commands per merged sub-PR, follow-up ranges with one
-      summary each, the open sub-PRs, review in chain order with the riskiest sub-PRs
-      marked). Read-only.
+      waiting for you, the agents at work) and review (the Diffview commands per merged
+      sub-PR, follow-up ranges with one summary each, the open sub-PRs, review in chain order
+      with the riskiest rows marked in the table). Read-only.
     - [`diagnosing-bugs`](plugins/faressc-llm-plugin/skills/engineering/diagnosing-bugs/SKILL.md) —
       diagnosis loop for hard bugs: no fix before one command reproduces the bug.
     - [`domain-modeling`](plugins/faressc-llm-plugin/skills/engineering/domain-modeling/SKILL.md) —
