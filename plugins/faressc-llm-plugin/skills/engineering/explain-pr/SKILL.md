@@ -23,6 +23,6 @@ Explain the changes on this branch (or PR $ARGUMENTS if given) so I fully unders
    - where it helps, add a concrete example: sample input and the resulting output or state, a before/after of the behaviour, or a short usage snippet of a new API. Skip it when the step is already obvious.
 3. **Things outside the main path.** Config, build system, tests, docs, and refactors that don't change behaviour.
 4. **Risks and open questions.** Anything that looks suspicious, untested, or inconsistent with the PR description or commit messages.
-5. **Diffview command.** End with the command that opens exactly what you explained: `:DiffviewOpen <merge>^1..<merge>` for a merged sub-PR, otherwise `:DiffviewOpen origin/<base>...HEAD` (`origin/<base>...origin/<head>` when the PR's branch is not checked out), with the real names and SHAs filled in.
+5. **Review command.** End with the `:Review` command (the user's Neovim command: Diffview with the working tree on the new side, so the language servers work there) that opens exactly what you explained: `:Review <merge>^1..<merge>` for a merged sub-PR, `:Review origin/<base>` when the explained branch is checked out, otherwise `:Review origin/<base>...origin/<head>`, with the real names and SHAs filled in. A range checks out its right end, detached: say so, with the line back to the branch the user was on (`git switch <branch>`). Never `:DiffviewOpen` with a commit range: no language server attaches to either of its sides.
 
 Be detailed. Read the code before explaining it and never guess what a function does.

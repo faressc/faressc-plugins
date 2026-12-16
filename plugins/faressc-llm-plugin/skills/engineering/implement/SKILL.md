@@ -56,7 +56,7 @@ After the last merge, follow the big PR's CI runs for that push. Fix failures as
 - **Open**: the issue the run stopped at and why, and the issues not started.
 - **CI**: per push whether its runs passed, failed (and what you fixed), are still running, or never started.
 - **Assumed**: what you took from the repo instead of an "Agent workflow" section, with the proposed section.
-- **Review**: the line that puts the user on the feature branch, and the four review commands from pr-flow with this repo's default branch and this run's merge commits filled in.
+- **Review**: the line that puts the user on the feature branch, the `:Review` commands from pr-flow with this repo's default branch and this run's merge commits filled in, and the line back to the branch.
 - **Next**, for the user to type: `/explain-pr <sub-PR number>` for a walkthrough of one sub-PR, `/implement <issue number>` to go on.
 
 ## Standalone mode
@@ -67,4 +67,4 @@ One issue, one draft PR against the default branch, which you never merge and ne
 2. Branch from `origin/<default>`, implement as in step 4 above, run the local checks, push, and open the draft PR with `Closes #N`.
 3. Review as in step 6 above; the fixed point is the default branch.
 4. Follow the PR's CI runs and fix failures as new commits, three rounds at most.
-5. Report as above. The review command is `:DiffviewOpen origin/<default>...HEAD`.
+5. Report as above. The review command is `:Review origin/<default>...origin/<branch>` (pr-flow's `:Review`; it checks out the PR's branch tip, detached).

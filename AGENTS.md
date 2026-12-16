@@ -97,7 +97,8 @@ left out.
 
 `engineering/implement` and `engineering/pr-flow` are written here (ideas from upstream's
 `implement` and `implement-spec`, no copied text), so they carry no `LICENSE`;
-`engineering/current-state` is written here too, and has none either. The
+`engineering/feature-status` and `productivity/next-up` are written here too, and have none
+either. The
 "Glossary and decisions" section of `pr-flow` is the reading side of `domain-modeling`,
 adapted from upstream's `setup-matt-pocock-skills/domain.md`; other skills point to it
 instead of repeating it.
