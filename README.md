@@ -75,13 +75,18 @@ my own machine-level tooling rather than shared lab config.
     - [`issue-review`](plugins/faressc-llm-plugin/skills/engineering/issue-review/SKILL.md) —
       reviews one pull request against its base in two parallel sub-agents: the repo's
       standards (and missing tests), and the issue it implements.
-    - [`current-state`](plugins/faressc-llm-plugin/skills/engineering/current-state/SKILL.md) —
+    - [`feature-status`](plugins/faressc-llm-plugin/skills/engineering/feature-status/SKILL.md) —
       where a feature stands, during or after an `/implement` run, in two parts: progress
       (how many sub-issues are merged, a table of the open ones with their review round and
       CI, the parent PR with its checks and the sub-PRs still to merge into it, the decisions
-      waiting for you, the agents at work) and review (the Diffview commands per merged
+      waiting for you, the agents at work) and review (the `:Review` commands per merged
       sub-PR, follow-up ranges with one summary each, the open sub-PRs, review in chain order
       with the riskiest rows marked in the table). Read-only.
+    - [`next-up`](plugins/faressc-llm-plugin/skills/productivity/next-up/SKILL.md) —
+      what comes next on a project and who does it: the near-term steps, each yours or
+      Claude's, the later stages with their scope, exit and blockers, your decisions and
+      what runs on its own, ending with one proposal; for software work and ML training
+      alike. Read-only.
     - [`diagnosing-bugs`](plugins/faressc-llm-plugin/skills/engineering/diagnosing-bugs/SKILL.md) —
       diagnosis loop for hard bugs: no fix before one command reproduces the bug.
     - [`domain-modeling`](plugins/faressc-llm-plugin/skills/engineering/domain-modeling/SKILL.md) —
@@ -93,8 +98,8 @@ my own machine-level tooling rather than shared lab config.
 
   The issue workflow in one line: `/triage` for an issue that came in, or `/grill-me` or
   `/grill-with-docs` for a plan, then `/to-tickets`,
-  `/implement <issue number>`, ask for the current state (`current-state`) during or after
-  the run, then review on the feature branch with `/explain-pr <sub-PR number>`, and
+  `/implement <issue number>`, ask for the feature's status (`/feature-status`) during or
+  after the run, then review on the feature branch with `/explain-pr <sub-PR number>`, and
   `/retro` after a run. Its skills reach GitHub only through the MCP server of
   the repository's owner, never through `gh`.
 

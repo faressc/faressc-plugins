@@ -130,11 +130,14 @@ Wherever you tell the user what to review, print first the line that puts them o
 git fetch origin && git switch <feature branch> && git merge --ff-only origin/<feature branch>
 ```
 
-Then the matching commands for nvim, with the repo's default branch in place of `main` and the real SHAs filled in:
+Then the matching commands for nvim, with the repo's default branch in place of `main` and the real SHAs filled in. `:Review` is the user's Neovim command (dotfiles, `nvim/.config/nvim/plugin/review.lua`): it opens Diffview with the working tree on the new side, so the language servers work there. It reads its argument as `:DiffviewOpen` does: a range checks out its right end first (detached; it refuses uncommitted changes), a single rev is a base compared with the checkout (`:Review origin/main` is `origin/main...HEAD`), `#<number>` is a pull request. Never print `:DiffviewOpen` with a commit range for review: both its sides are git objects, where no language server attaches.
 
-- every sub-PR as one entry, oldest first: `:DiffviewFileHistory --range=origin/main..HEAD --first-parent --diff-merges=first-parent --reverse`
-- one sub-PR: `:DiffviewOpen <merge>^1..<merge>`
-- the whole feature: `:DiffviewOpen origin/main...HEAD`
-- new commits after a refinement: `:DiffviewOpen <before>..<after>`
+- every sub-PR as one entry, oldest first: `:DiffviewFileHistory --range=origin/main..HEAD --first-parent --diff-merges=first-parent --reverse` (an overview: its sides are git objects)
+- one sub-PR: `:Review <merge>^1..<merge>`
+- the whole feature: `:Review origin/main...origin/<feature branch>`
+- new commits after a refinement: `:Review <before>..<after>`
+- an open sub-PR: `:Review origin/<its base>...origin/<its branch>`
+
+Every range leaves the checkout detached at its right end; close with the line back to the branch: `git switch <feature branch>`.
 
 Reference code as `path/from/repo/root.ext:123`, always with the full path from the repository root.
